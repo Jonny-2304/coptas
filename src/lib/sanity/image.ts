@@ -28,20 +28,14 @@ export function urlFor(source: SanityImageSource) {
   return builder.image(source);
 }
 
-export function getImageUrl(
+/** Resizes proportionally to a max width, without cropping. */
+export function getResizedImageUrl(
   source: SanityImageSource | null | undefined,
-  width = 400,
-  height = 400,
+  width: number,
 ): string | null {
   if (!source || !builder) return null;
 
-  return builder
-    .image(source)
-    .width(width)
-    .height(height)
-    .fit("crop")
-    .auto("format")
-    .url();
+  return builder.image(source).width(width).fit("max").auto("format").url();
 }
 
 function toImageReference(logo: SanityImage): SanityImage {

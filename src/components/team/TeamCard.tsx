@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { TeamMember } from "@/lib/sanity/types";
-import { getImageUrl } from "@/lib/sanity/image";
+import { getResizedImageUrl } from "@/lib/sanity/image";
 import { cn } from "@/lib/utils";
 import { TeamAccordion } from "./TeamAccordion";
 
@@ -9,8 +9,9 @@ interface TeamCardProps {
 }
 
 export function TeamCard({ member }: TeamCardProps) {
-  const sanityPhotoUrl = member.photo ? getImageUrl(member.photo, 400, 400) : null;
-  const photoUrl = sanityPhotoUrl;
+  // Resize without cropping so the whole head stays in frame; the card
+  // anchors the photo to the top and trims only the bottom if needed.
+  const photoUrl = member.photo ? getResizedImageUrl(member.photo, 800) : null;
   const isLead = member.role.toLowerCase().includes("ceo");
 
   const accordionItems = [];
@@ -58,7 +59,7 @@ export function TeamCard({ member }: TeamCardProps) {
             alt={member.photo?.alt ?? `Portrait of ${member.name}`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="origin-top object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
           <div
