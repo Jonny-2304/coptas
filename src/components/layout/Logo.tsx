@@ -16,7 +16,7 @@ interface LogoProps {
 }
 
 const imageSizes: Record<LogoSize, string> = {
-  header: "h-[4.5rem] w-auto sm:h-20 lg:h-[5.5rem]",
+  header: "h-[4.5rem] w-auto max-w-full sm:h-20 lg:h-[5.5rem]",
   hero: "mx-auto w-full max-w-5xl h-auto",
   footer: "h-14 w-auto sm:h-16",
 };
@@ -61,7 +61,9 @@ export function Logo({
     <Link
       href="/"
       className={cn(
-        "group inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2",
+        "group inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2",
+        // The header logo may shrink on narrow phones so the menu button fits.
+        size === "header" ? "min-w-0" : "shrink-0",
         size === "hero" && "flex w-full justify-center",
       )}
     >

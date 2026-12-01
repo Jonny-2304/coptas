@@ -63,7 +63,7 @@ export function Header({ navLinks, logo, siteName }: HeaderProps) {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2.5 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 xl:hidden"
+          className="inline-flex shrink-0 items-center justify-center rounded-lg p-2.5 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 xl:hidden"
           aria-expanded={mobileOpen}
           aria-controls={menuId}
           onClick={() => setMobileOpen((open) => !open)}
