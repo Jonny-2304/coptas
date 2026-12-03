@@ -55,6 +55,18 @@ export interface PublishedPaper {
   featured?: boolean;
 }
 
+export interface BlogPost {
+  _id: string;
+  title: string;
+  url: string;
+  kind: "article" | "post";
+  author?: string | null;
+  /** ISO date, e.g. "2026-03-27" */
+  publishedAt?: string | null;
+  summary?: string | null;
+  coverImage?: SanityImage | null;
+}
+
 export interface SiteSettings {
   siteName: string;
   tagline: string;

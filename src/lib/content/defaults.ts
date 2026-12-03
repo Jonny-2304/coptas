@@ -6,7 +6,8 @@ export const defaultNavLinks: NavLink[] = [
   { label: "What We Do", href: "/#what-we-do" },
   { label: "Our Team", href: "/team" },
   { label: "Published Papers", href: "/papers" },
-  { label: "White Papers", href: "/white-papers" },
+  { label: "Other Papers", href: "/white-papers" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -46,6 +47,15 @@ export const defaultWhitePapersPageContent: PageContent = {
   seoTitle: "Non-peer-reviewed Papers and White Papers",
   seoDescription:
     "Articles, guides and white papers from the College of People, Technology and Systems.",
+};
+
+export const defaultBlogsPageContent: PageContent = {
+  title: "Blogs",
+  description:
+    "Articles and posts by CoPTaS members on risk, safety, people and systems, published on LinkedIn.",
+  seoTitle: "Blogs",
+  seoDescription:
+    "Articles and posts on risk, safety, people and systems from members of the College of People, Technology and Systems.",
 };
 
 export const defaultSiteExtras = {

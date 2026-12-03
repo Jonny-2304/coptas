@@ -1,4 +1,5 @@
 import {
+  defaultBlogsPageContent,
   defaultPapersPageContent,
   defaultTeamPageContent,
   defaultWhitePapersPageContent,
@@ -13,6 +14,8 @@ import {
   mapSanityHomePage,
 } from "./homePage";
 import {
+  blogPostsQuery,
+  blogsPageQuery,
   homePageQuery,
   papersPageQuery,
   publishedPapersQuery,
@@ -27,6 +30,7 @@ import {
   mapSanitySiteSettings,
 } from "./siteSettings";
 import type {
+  BlogPost,
   HomePageContent,
   PageContent,
   PublishedPaper,
@@ -116,4 +120,22 @@ export async function getWhitePapers(): Promise<PublishedPaper[]> {
   });
 
   return papers ?? [];
+}
+
+export async function getBlogsPageContent(): Promise<PageContent> {
+  const page = await sanityFetch<Parameters<typeof mapSanityPageContent>[0]>({
+    query: blogsPageQuery,
+    revalidate: 300,
+  });
+
+  return mapSanityPageContent(page, defaultBlogsPageContent);
+}
+
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  const posts = await sanityFetch<BlogPost[]>({
+    query: blogPostsQuery,
+    revalidate: 60,
+  });
+
+  return posts ?? [];
 }

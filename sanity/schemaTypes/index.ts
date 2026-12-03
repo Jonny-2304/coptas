@@ -1,3 +1,5 @@
+import { blogPost } from "./blogPost";
+import { blogsPage } from "./blogsPage";
 import { ctaButton } from "./objects/ctaButton";
 import { navLink } from "./objects/navLink";
 import { homePage } from "./homePage";
@@ -17,7 +19,9 @@ export const schemaTypes = [
   teamPage,
   papersPage,
   whitePapersPage,
+  blogsPage,
   teamMember,
   publishedPaper,
   whitePaper,
+  blogPost,
 ];

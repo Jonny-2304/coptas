@@ -129,3 +129,28 @@ export const whitePapersQuery = `
     abstract
   }
 `;
+
+export const blogsPageQuery = `
+  *[_id == "blogsPage"][0] {
+    title,
+    description,
+    seoTitle,
+    seoDescription
+  }
+`;
+
+export const blogPostsQuery = `
+  *[_type == "blogPost"] | order(coalesce(publishedAt, "0000") desc, title asc) {
+    _id,
+    title,
+    url,
+    kind,
+    author,
+    publishedAt,
+    summary,
+    coverImage {
+      asset,
+      alt
+    }
+  }
+`;

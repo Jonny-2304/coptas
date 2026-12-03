@@ -12,6 +12,7 @@ const singletonTypes = new Set([
   "teamPage",
   "papersPage",
   "whitePapersPage",
+  "blogsPage",
 ]);
 
 export default defineConfig({
@@ -59,12 +60,19 @@ export default defineConfig({
                   .schemaType("whitePapersPage")
                   .documentId("whitePapersPage"),
               ),
+            S.listItem()
+              .title("Blogs Page")
+              .id("blogsPage")
+              .child(
+                S.document().schemaType("blogsPage").documentId("blogsPage"),
+              ),
             S.divider(),
             S.documentTypeListItem("teamMember").title("Team Members"),
             S.documentTypeListItem("publishedPaper").title("Published Papers"),
             S.documentTypeListItem("whitePaper").title(
               "Non-peer-reviewed & White Papers",
             ),
+            S.documentTypeListItem("blogPost").title("Blogs"),
           ]),
     }),
   ],
