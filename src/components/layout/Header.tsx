@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Logo } from "@/components/layout/Logo";
 import type { NavLink, SanityImage } from "@/lib/sanity/types";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,8 @@ export function Header({ navLinks, logo, siteName }: HeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [menuTop, setMenuTop] = useState(0);
+  const headerRef = useRef<HTMLElement>(null);
   const menuId = useId();
 
   useEffect(() => {
@@ -37,8 +40,26 @@ export function Header({ navLinks, logo, siteName }: HeaderProps) {
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
+  function toggleMobileMenu() {
+    if (!mobileOpen) {
+      // Place the menu directly under the header's current bottom edge.
+      setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 0);
+    }
+    setMobileOpen((open) => !open);
+  }
+
   return (
     <header
+      ref={headerRef}
       className={cn(
         "sticky top-0 z-50 transition-all duration-300",
         scrolled
@@ -66,42 +87,51 @@ export function Header({ navLinks, logo, siteName }: HeaderProps) {
           className="inline-flex shrink-0 items-center justify-center rounded-lg p-2.5 text-brand-700 ring-1 ring-brand-100 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 xl:hidden"
           aria-expanded={mobileOpen}
           aria-controls={menuId}
-          onClick={() => setMobileOpen((open) => !open)}
+          onClick={toggleMobileMenu}
         >
           <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
           {mobileOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
       </div>
 
-      {mobileOpen && (
-        <>
-          <div
-            className="fixed inset-0 top-[65px] z-40 bg-brand-950/20 backdrop-blur-sm xl:hidden"
-            aria-hidden="true"
-            onClick={() => setMobileOpen(false)}
-          />
-          <nav
-            id={menuId}
-            className="relative z-50 border-t border-brand-100 bg-surface-elevated xl:hidden"
-            aria-label="Mobile navigation"
-          >
-            <ul className="flex flex-col px-4 py-4">
-              {navLinks.map((link) => (
-                <li key={`${link.href}-${link.label}`}>
-                  <NavLink
-                    href={link.href}
-                    active={isActive(pathname, link.href)}
-                    mobile
-                    onNavigate={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </>
-      )}
+      {/*
+        Rendered into <body> rather than inside the header: the header's
+        backdrop-filter would otherwise become the containing block for these
+        fixed elements, clipping them (and rendering blank on iOS Safari).
+      */}
+      {mobileOpen &&
+        createPortal(
+          <div className="xl:hidden">
+            <div
+              className="fixed inset-x-0 bottom-0 z-40 bg-brand-950/30"
+              style={{ top: menuTop }}
+              aria-hidden="true"
+              onClick={() => setMobileOpen(false)}
+            />
+            <nav
+              id={menuId}
+              className="fixed inset-x-0 z-50 overflow-y-auto border-t border-brand-100 bg-surface-elevated shadow-[var(--shadow-soft)]"
+              style={{ top: menuTop, maxHeight: `calc(100dvh - ${menuTop}px)` }}
+              aria-label="Mobile navigation"
+            >
+              <ul className="flex flex-col px-4 py-4">
+                {navLinks.map((link) => (
+                  <li key={`${link.href}-${link.label}`}>
+                    <NavLink
+                      href={link.href}
+                      active={isActive(pathname, link.href)}
+                      mobile
+                      onNavigate={() => setMobileOpen(false)}
+                    >
+                      {link.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
