@@ -68,7 +68,7 @@ export const seedTeamMembers: SeedTeamMember[] = [
   },
   {
     _id: "seed-justin-simkin",
-    name: "Justin Simkin",
+    name: "Justin Simpkin",
     role: "Adjunct Professor",
     displayOrder: 10,
   },
@@ -150,7 +150,7 @@ export const seedPublishedPapers: PublishedPaper[] = [
     _id: "seed-paper-2020-edeep",
     title:
       "Second-hand mobile plant, equipment and machinery: Finding the invisible hazards before they become visible catastrophes – EDEEP a potential solution",
-    authors: ["G. Marling", "T. Brennan"],
+    authors: ["G. Marling", "T. Brennan", "R. Burgess-Limerick"],
     year: 2020,
     journal: "Journal of Health & Safety Research & Practice",
   },
