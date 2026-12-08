@@ -97,36 +97,36 @@ export interface PageContent {
   seoDescription: string;
 }
 
-export interface HomePageVisionItem {
+export interface HomePagePrinciple {
   lead: string;
   text: string;
 }
 
+export interface HomePageTextBlock {
+  title: string;
+  text: string;
+}
+
 export interface HomePageContent {
-  vision: {
-    title: string;
-    eyebrow?: string;
-    items: HomePageVisionItem[];
-  };
-  aim: {
-    title: string;
-    description: string;
-  };
-  purpose: {
-    title: string;
-    description: string;
-  };
-  objectives: {
-    title: string;
-    eyebrow?: string;
-    items: string[];
-  };
-  cta: {
-    title: string;
-    description: string;
-  };
+  heroIntro: string;
   heroButtons: CtaButtonLink[];
-  ctaButtons: CtaButtonLink[];
+  standFor: {
+    title: string;
+    vision: HomePageTextBlock;
+    mission: HomePageTextBlock;
+    principles: {
+      title: string;
+      items: HomePagePrinciple[];
+    };
+  };
+  whatWeDo: {
+    title: string;
+    objectives: {
+      title: string;
+      items: string[];
+    };
+    work: HomePageTextBlock & { buttons: CtaButtonLink[] };
+  };
 }
 
 export interface LogoSource {

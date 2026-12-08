@@ -1,6 +1,4 @@
 import {
-  defaultCtaButtons,
-  defaultHeroButtons,
   defaultNavLinks,
   defaultPapersPageContent,
   defaultSiteExtras,
@@ -145,4 +143,4 @@ export function papersPageToSanityDoc() {
   };
 }
 
-export { mapCtaButtons, defaultHeroButtons, defaultCtaButtons };
+export { mapCtaButtons };

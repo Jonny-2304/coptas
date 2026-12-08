@@ -8,13 +8,13 @@ const accentStyles = [
   "border-l-accent-teal-light",
 ];
 
-interface VisionCardProps {
+interface PrincipleCardProps {
   index: number;
   lead: string;
   text: string;
 }
 
-export function VisionCard({ index, lead, text }: VisionCardProps) {
+export function PrincipleCard({ index, lead, text }: PrincipleCardProps) {
   return (
     <li
       className={cn(
@@ -29,9 +29,9 @@ export function VisionCard({ index, lead, text }: VisionCardProps) {
       >
         {String(index + 1).padStart(2, "0")}
       </span>
-      <h3 className="font-serif text-lg font-semibold text-brand-950 sm:text-xl">
+      <h4 className="font-serif text-lg font-semibold text-brand-950 sm:text-xl">
         {lead}
-      </h3>
+      </h4>
       <p className="mt-3 text-sm leading-relaxed text-brand-600 sm:text-base">
         {text}
       </p>

@@ -53,11 +53,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
     revalidate: 300,
   });
 
-  if (page?.visionItems?.length) {
-    return mapSanityHomePage(page);
-  }
-
-  return getDefaultHomePageContent();
+  return page ? mapSanityHomePage(page) : getDefaultHomePageContent();
 }
 
 export async function getTeamPageContent(): Promise<PageContent> {

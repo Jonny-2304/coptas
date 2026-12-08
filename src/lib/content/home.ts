@@ -1,53 +1,58 @@
 export const homeContent = {
-  vision: {
-    title: "Our Vision",
-    items: [
-      {
-        lead: "We think independently",
-        text: "We question assumptions, test ideas rigorously, and speak plainly, even when doing so is uncomfortable or inconvenient.",
-      },
-      {
-        lead: "We connect theory to real work",
-        text: "We ground our research and learning in how people, technology, and systems actually behave in practice, not just how they are designed or described.",
-      },
-      {
-        lead: "We work as peers",
-        text: "We contribute collegially, respect experience in all its forms, and share knowledge generously to strengthen collective understanding.",
-      },
-      {
-        lead: "We aim for practical effect",
-        text: "We focus on insights that improve judgement, decision-making, and system performance where it matters most.",
-      },
-      {
-        lead: "We act as stewards",
-        text: "We take responsibility for the integrity, sustainability, and independence of the College, recognising that credibility is earned through conduct over time.",
-      },
-    ],
+  heroIntro:
+    "CoPTaS is an independent, practitioner-focused, not-for-profit organisation dedicated to applied scholarship.",
+  standFor: {
+    title: "What we stand for",
+    vision: {
+      title: "Our Vision",
+      text: "A future in which complex systems are designed and operated with a deeper understanding of how people, technology and work interact.",
+    },
+    mission: {
+      title: "Our Mission",
+      text: "CoPTaS brings practitioners and researchers together to produce independent, applied scholarship and turn it into learning and insight that informs practice in complex, high-consequence systems.",
+    },
+    principles: {
+      title: "Our Principles",
+      items: [
+        {
+          lead: "We think independently",
+          text: "We question assumptions, test ideas rigorously and speak plainly, even when doing so is uncomfortable or inconvenient.",
+        },
+        {
+          lead: "We connect theory to real work",
+          text: "We ground our research and learning in how people, technology and systems behave in practice.",
+        },
+        {
+          lead: "We work as peers",
+          text: "We respect experience in all its forms and share knowledge to strengthen collective understanding.",
+        },
+        {
+          lead: "We aim for practical effect",
+          text: "We focus on insights that can improve professional judgement and system performance.",
+        },
+        {
+          lead: "We act as stewards",
+          text: "We protect the College’s integrity, independence and long-term sustainability.",
+        },
+      ],
+    },
   },
-  aim: {
-    title: "Our Aim",
-    description:
-      "To advance understanding and practice at the intersection of people, technology, and complex systems, in ways that improve judgment, decision-making, and system performance in high-consequence environments.",
-  },
-  purpose: {
-    title: "Our Purpose",
-    description:
-      "The purpose of CoPTaS as a not-for-profit organisation is to support independent, applied scholarship that examines how people, technologies, and systems interact in real work. Through research, learning, and thought leadership, the College seeks to influence practice beyond academia while remaining intellectually independent and practitioner-focused.",
-  },
-  objectives: {
-    title: "Our Objectives",
-    items: [
-      "To bring together experienced practitioners and researchers to explore complex socio-technical systems through collaboration and inquiry;",
-      "To produce and disseminate applied research that is grounded in real-world practice and addresses practical problems;",
-      "To translate insight into learning, guidance, and discussion that informs better professional judgement and safer system design;",
-      "To maintain intellectual independence by operating without institutional or commercial constraint, and",
-      "To steward the College in a way that preserves its integrity, credibility, and long-term sustainability.",
-    ],
-  },
-  cta: {
-    title: "Explore our work",
-    description:
-      "Meet the people behind CoPTaS and browse our published research.",
+  whatWeDo: {
+    title: "What we do",
+    objectives: {
+      title: "Our Objectives",
+      items: [
+        "Bring practitioners and researchers together to examine complex systems and the realities of work;",
+        "Conduct and publish independent research grounded in practice and focused on significant professional problems;",
+        "Turn research into learning, guidance and discussion that practitioners can use;",
+        "Encourage better professional judgement and the design of safer, more effective systems, and",
+        "Govern the College in a way that protects its independence, integrity and long-term sustainability.",
+      ],
+    },
+    work: {
+      title: "Our Work",
+      text: "We pursue these objectives through research, learning and thought leadership. Our work connects evidence and experience to the decisions people make in complex systems.",
+    },
   },
 } as const;
 

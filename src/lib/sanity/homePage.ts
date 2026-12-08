@@ -1,6 +1,6 @@
 import {
-  defaultCtaButtons,
   defaultHeroButtons,
+  defaultWorkButtons,
 } from "@/lib/content/defaults";
 import { homeContent } from "@/lib/content/home";
 import type { CtaButtonLink, HomePageContent } from "@/lib/sanity/types";
@@ -14,20 +14,21 @@ interface SanityCtaButton {
 
 /** Sanity homePage document shape from GROQ */
 interface SanityHomePageDoc {
-  visionTitle: string;
-  visionEyebrow?: string;
-  visionItems: { lead: string; text: string }[];
-  aimTitle: string;
-  aimDescription: string;
-  purposeTitle: string;
-  purposeDescription: string;
-  objectivesTitle: string;
-  objectivesEyebrow?: string;
-  objectivesItems: string[];
-  ctaTitle?: string;
-  ctaDescription?: string;
-  heroButtons?: SanityCtaButton[];
-  ctaButtons?: SanityCtaButton[];
+  heroIntro?: string | null;
+  heroCtas?: SanityCtaButton[] | null;
+  standForTitle?: string | null;
+  visionTitle?: string | null;
+  visionText?: string | null;
+  missionTitle?: string | null;
+  missionText?: string | null;
+  principlesTitle?: string | null;
+  principles?: { lead: string; text: string }[] | null;
+  whatWeDoTitle?: string | null;
+  objectivesTitle?: string | null;
+  objectives?: string[] | null;
+  workTitle?: string | null;
+  workText?: string | null;
+  workCtas?: SanityCtaButton[] | null;
 }
 
 function ctaButtonsToSanity(buttons: CtaButtonLink[]) {
@@ -40,80 +41,76 @@ function ctaButtonsToSanity(buttons: CtaButtonLink[]) {
   }));
 }
 
+function orDefault<T>(value: T[] | null | undefined, fallback: readonly T[]): T[] {
+  return value?.length ? value : [...fallback];
+}
+
 export function mapSanityHomePage(doc: SanityHomePageDoc): HomePageContent {
-  const heroButtons = mapCtaButtons(doc.heroButtons);
-  const ctaButtons = mapCtaButtons(doc.ctaButtons);
+  const { standFor, whatWeDo } = homeContent;
+  const heroCtas = mapCtaButtons(doc.heroCtas ?? undefined);
+  const workCtas = mapCtaButtons(doc.workCtas ?? undefined);
 
   return {
-    vision: {
-      title: doc.visionTitle,
-      eyebrow: doc.visionEyebrow,
-      items: doc.visionItems,
+    heroIntro: doc.heroIntro ?? homeContent.heroIntro,
+    heroButtons: heroCtas.length ? heroCtas : defaultHeroButtons,
+    standFor: {
+      title: doc.standForTitle ?? standFor.title,
+      vision: {
+        title: doc.visionTitle ?? standFor.vision.title,
+        text: doc.visionText ?? standFor.vision.text,
+      },
+      mission: {
+        title: doc.missionTitle ?? standFor.mission.title,
+        text: doc.missionText ?? standFor.mission.text,
+      },
+      principles: {
+        title: doc.principlesTitle ?? standFor.principles.title,
+        items: orDefault(doc.principles, standFor.principles.items),
+      },
     },
-    aim: {
-      title: doc.aimTitle,
-      description: doc.aimDescription,
+    whatWeDo: {
+      title: doc.whatWeDoTitle ?? whatWeDo.title,
+      objectives: {
+        title: doc.objectivesTitle ?? whatWeDo.objectives.title,
+        items: orDefault(doc.objectives, whatWeDo.objectives.items),
+      },
+      work: {
+        title: doc.workTitle ?? whatWeDo.work.title,
+        text: doc.workText ?? whatWeDo.work.text,
+        buttons: workCtas.length ? workCtas : defaultWorkButtons,
+      },
     },
-    purpose: {
-      title: doc.purposeTitle,
-      description: doc.purposeDescription,
-    },
-    objectives: {
-      title: doc.objectivesTitle,
-      eyebrow: doc.objectivesEyebrow,
-      items: doc.objectivesItems,
-    },
-    cta: {
-      title: doc.ctaTitle ?? homeContent.cta.title,
-      description: doc.ctaDescription ?? homeContent.cta.description,
-    },
-    heroButtons: heroButtons.length ? heroButtons : defaultHeroButtons,
-    ctaButtons: ctaButtons.length ? ctaButtons : defaultCtaButtons,
   };
 }
 
 export function homeContentToSanityDoc() {
+  const { standFor, whatWeDo } = homeContent;
   return {
     _id: "homePage",
     _type: "homePage" as const,
-    visionTitle: homeContent.vision.title,
-    visionEyebrow: "What we stand for",
-    visionItems: homeContent.vision.items.map((item) => ({
-      _type: "visionItem" as const,
+    heroIntro: homeContent.heroIntro,
+    heroCtas: ctaButtonsToSanity(defaultHeroButtons),
+    standForTitle: standFor.title,
+    visionTitle: standFor.vision.title,
+    visionText: standFor.vision.text,
+    missionTitle: standFor.mission.title,
+    missionText: standFor.mission.text,
+    principlesTitle: standFor.principles.title,
+    principles: standFor.principles.items.map((item) => ({
+      _type: "principle" as const,
       _key: item.lead.toLowerCase().replace(/\s+/g, "-"),
       lead: item.lead,
       text: item.text,
     })),
-    aimTitle: homeContent.aim.title,
-    aimDescription: homeContent.aim.description,
-    purposeTitle: homeContent.purpose.title,
-    purposeDescription: homeContent.purpose.description,
-    objectivesTitle: homeContent.objectives.title,
-    objectivesEyebrow: "What we do",
-    objectivesItems: [...homeContent.objectives.items],
-    ctaTitle: homeContent.cta.title,
-    ctaDescription: homeContent.cta.description,
-    heroButtons: ctaButtonsToSanity(defaultHeroButtons),
-    ctaButtons: ctaButtonsToSanity(defaultCtaButtons),
+    whatWeDoTitle: whatWeDo.title,
+    objectivesTitle: whatWeDo.objectives.title,
+    objectives: [...whatWeDo.objectives.items],
+    workTitle: whatWeDo.work.title,
+    workText: whatWeDo.work.text,
+    workCtas: ctaButtonsToSanity(defaultWorkButtons),
   };
 }
 
 export function getDefaultHomePageContent(): HomePageContent {
-  return {
-    vision: {
-      title: homeContent.vision.title,
-      eyebrow: "What we stand for",
-      items: [...homeContent.vision.items],
-    },
-    aim: { ...homeContent.aim },
-    purpose: { ...homeContent.purpose },
-    objectives: {
-      title: homeContent.objectives.title,
-      eyebrow: "What we do",
-      items: [...homeContent.objectives.items],
-    },
-    cta: { ...homeContent.cta },
-    heroButtons: defaultHeroButtons,
-    ctaButtons: defaultCtaButtons,
-  };
+  return mapSanityHomePage({});
 }

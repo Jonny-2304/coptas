@@ -12,14 +12,14 @@ export const defaultNavLinks: NavLink[] = [
 ];
 
 export const defaultHeroButtons: CtaButtonLink[] = [
-  { label: "Our Team", href: "/team", variant: "primary" },
-  { label: "Published Papers", href: "/papers", variant: "outline" },
+  { label: "Meet our team", href: "/team", variant: "primary" },
+  { label: "Explore our research", href: "/papers", variant: "outline" },
   { label: "Contact Us", href: "#contact", variant: "secondary" },
 ];
 
-export const defaultCtaButtons: CtaButtonLink[] = [
-  { label: "Our Team", href: "/team", variant: "primary" },
-  { label: "Published Papers", href: "/papers", variant: "outline" },
+export const defaultWorkButtons: CtaButtonLink[] = [
+  { label: "Explore published papers", href: "/papers", variant: "primary" },
+  { label: "Meet the CoPTaS team", href: "/team", variant: "outline" },
 ];
 
 export const defaultTeamPageContent: PageContent = {

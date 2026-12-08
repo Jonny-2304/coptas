@@ -6,11 +6,12 @@ import type { CtaButtonLink, SanityImage } from "@/lib/sanity/types";
 interface HeroProps {
   siteName: string;
   tagline: string;
+  intro?: string;
   buttons: CtaButtonLink[];
   logo?: SanityImage | null;
 }
 
-export function Hero({ siteName, tagline, buttons, logo }: HeroProps) {
+export function Hero({ siteName, tagline, intro, buttons, logo }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -35,6 +36,12 @@ export function Hero({ siteName, tagline, buttons, logo }: HeroProps) {
           <h1 id="hero-heading" className="sr-only">
             {siteName} — {tagline}
           </h1>
+
+          {intro && (
+            <p className="animate-fade-up mt-8 max-w-2xl text-lg leading-relaxed text-brand-700 [animation-delay:80ms] sm:text-xl">
+              {intro}
+            </p>
+          )}
 
           <div className="animate-fade-up mt-10 flex flex-col items-center gap-3 sm:flex-row [animation-delay:160ms]">
             {buttons.map((button) => (

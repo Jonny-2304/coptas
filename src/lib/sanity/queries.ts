@@ -33,31 +33,21 @@ export const siteSettingsQuery = `
 
 export const homePageQuery = `
   *[_id == "homePage"][0] {
+    heroIntro,
+    heroCtas[] { label, href, variant },
+    standForTitle,
     visionTitle,
-    visionEyebrow,
-    visionItems[] {
-      lead,
-      text
-    },
-    aimTitle,
-    aimDescription,
-    purposeTitle,
-    purposeDescription,
+    visionText,
+    missionTitle,
+    missionText,
+    principlesTitle,
+    principles[] { lead, text },
+    whatWeDoTitle,
     objectivesTitle,
-    objectivesEyebrow,
-    objectivesItems,
-    ctaTitle,
-    ctaDescription,
-    heroButtons[] {
-      label,
-      href,
-      variant
-    },
-    ctaButtons[] {
-      label,
-      href,
-      variant
-    }
+    objectives,
+    workTitle,
+    workText,
+    workCtas[] { label, href, variant }
   }
 `;
 
