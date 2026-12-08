@@ -48,7 +48,7 @@ export function PaperList({ papers }: PaperListProps) {
           <SearchInput
             value={query}
             onChange={setQuery}
-            placeholder="Search by title, author, journal, or year…"
+            placeholder="Search papers…"
             label="Search papers"
             className="flex-1"
           />

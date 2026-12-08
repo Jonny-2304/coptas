@@ -56,7 +56,7 @@ export function Footer({
               {navigateHeading}
             </h2>
             <nav aria-label="Footer navigation" className="mt-4">
-              <ul className="space-y-3 text-sm">
+              <ul className="text-sm">
                 {navLinks.map((link) => (
                   <FooterLink
                     key={`${link.href}-${link.label}`}
@@ -118,7 +118,7 @@ function resolveFooterHref(link: NavLink, contactEmail: string): string {
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   const className =
-    "text-brand-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
+    "inline-block py-1.5 text-brand-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
 
   if (href.startsWith("mailto:")) {
     return (
